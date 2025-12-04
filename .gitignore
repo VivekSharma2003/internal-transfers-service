@@ -1,0 +1,18 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+
+# Go build artifacts
+bin/
+dist/
+coverage.out
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo

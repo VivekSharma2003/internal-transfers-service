@@ -1,0 +1,526 @@
+{
+	"info": {
+		"_postman_id": "internal-transfers-api",
+		"name": "Internal Transfers API",
+		"description": "API collection for Internal Transfers Service",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Accounts",
+			"item": [
+				{
+					"name": "Create Account 123",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"account_id\": 123,\n  \"initial_balance\": \"100.23344\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/accounts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"accounts"
+							]
+						},
+						"description": "Create account with ID 123 and initial balance 100.23344"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Account 456",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"account_id\": 456,\n  \"initial_balance\": \"0\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/accounts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"accounts"
+							]
+						},
+						"description": "Create account with ID 456 and initial balance 0"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Account 789",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"account_id\": 789,\n  \"initial_balance\": \"500.99999\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/accounts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"accounts"
+							]
+						},
+						"description": "Create account with ID 789 and initial balance 500.99999"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Account 123",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/accounts/123",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"accounts",
+								"123"
+							]
+						},
+						"description": "Get balance for account ID 123"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Account 456",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/accounts/456",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"accounts",
+								"456"
+							]
+						},
+						"description": "Get balance for account ID 456"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Account 789",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/accounts/789",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"accounts",
+								"789"
+							]
+						},
+						"description": "Get balance for account ID 789"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Non-existent Account (404)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/accounts/999",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"accounts",
+								"999"
+							]
+						},
+						"description": "Test error case: Get non-existent account"
+					},
+					"response": []
+				}
+			],
+			"description": "Account management endpoints"
+		},
+		{
+			"name": "Transactions",
+			"item": [
+				{
+					"name": "Transfer 50.12345 from 123 to 456",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"source_account_id\": 123,\n  \"destination_account_id\": 456,\n  \"amount\": \"50.12345\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/transactions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"transactions"
+							]
+						},
+						"description": "Transfer 50.12345 from account 123 to account 456"
+					},
+					"response": []
+				},
+				{
+					"name": "Transfer 25.50000 from 123 to 789",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"source_account_id\": 123,\n  \"destination_account_id\": 789,\n  \"amount\": \"25.50000\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/transactions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"transactions"
+							]
+						},
+						"description": "Transfer 25.50000 from account 123 to account 789"
+					},
+					"response": []
+				},
+				{
+					"name": "Transfer 100.00000 from 789 to 456",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"source_account_id\": 789,\n  \"destination_account_id\": 456,\n  \"amount\": \"100.00000\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/transactions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"transactions"
+							]
+						},
+						"description": "Transfer 100.00000 from account 789 to account 456"
+					},
+					"response": []
+				}
+			],
+			"description": "Transaction endpoints"
+		},
+		{
+			"name": "Error Tests",
+			"item": [
+				{
+					"name": "Invalid Account ID (negative)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"account_id\": -1,\n  \"initial_balance\": \"100.00\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/accounts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"accounts"
+							]
+						},
+						"description": "Test validation: negative account ID should return 400"
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid Balance (too many decimals)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"account_id\": 100,\n  \"initial_balance\": \"100.123456\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/accounts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"accounts"
+							]
+						},
+						"description": "Test validation: balance with more than 5 decimal places should return 400"
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid Balance (negative)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"account_id\": 100,\n  \"initial_balance\": \"-100.00\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/accounts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"accounts"
+							]
+						},
+						"description": "Test validation: negative balance should return 400"
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid JSON Format",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"account_id\": 100,\n  \"initial_balance\": \"invalid\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/accounts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"accounts"
+							]
+						},
+						"description": "Test validation: invalid balance format should return 400"
+					},
+					"response": []
+				},
+				{
+					"name": "Insufficient Funds",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"source_account_id\": 123,\n  \"destination_account_id\": 456,\n  \"amount\": \"10000.00000\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/transactions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"transactions"
+							]
+						},
+						"description": "Test error: insufficient funds should return 422"
+					},
+					"response": []
+				},
+				{
+					"name": "Transfer from Non-existent Account",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"source_account_id\": 999,\n  \"destination_account_id\": 456,\n  \"amount\": \"10.00000\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/transactions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"transactions"
+							]
+						},
+						"description": "Test error: source account not found should return 404"
+					},
+					"response": []
+				},
+				{
+					"name": "Transfer to Non-existent Account",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"source_account_id\": 123,\n  \"destination_account_id\": 999,\n  \"amount\": \"10.00000\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/transactions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"transactions"
+							]
+						},
+						"description": "Test error: destination account not found should return 404"
+					},
+					"response": []
+				},
+				{
+					"name": "Transfer to Same Account",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"source_account_id\": 123,\n  \"destination_account_id\": 123,\n  \"amount\": \"10.00000\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/transactions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"transactions"
+							]
+						},
+						"description": "Test validation: transferring to same account should return 400"
+					},
+					"response": []
+				}
+			],
+			"description": "Error and validation test cases"
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
+
